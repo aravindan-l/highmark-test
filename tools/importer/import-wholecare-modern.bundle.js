@@ -247,6 +247,9 @@ var CustomImportScript = (() => {
           }
         });
       });
+      element.querySelectorAll('a[href^="/content/dam/"]').forEach((a) => {
+        a.setAttribute("href", `https://providers.highmark.com${a.getAttribute("href")}`);
+      });
     }
   }
 

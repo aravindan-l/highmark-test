@@ -90,5 +90,12 @@ export default function transform(hookName, element, payload) {
         }
       });
     });
+
+    // Files in the source DAM (PDF manuals, forms) are not migrated: link them on the source
+    // site. A site-relative /content/dam/... link would point at the EDS site, where the
+    // upload rejects it as a missing asset.
+    element.querySelectorAll('a[href^="/content/dam/"]').forEach((a) => {
+      a.setAttribute('href', `https://providers.highmark.com${a.getAttribute('href')}`);
+    });
   }
 }
