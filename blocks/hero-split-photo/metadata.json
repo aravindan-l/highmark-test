@@ -1,0 +1,36 @@
+{
+  "variantName": "hero-split-photo",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "background": "#ffffff",
+    "backgroundImage": "photo",
+    "stylingNotes": "Full-width photo background (couple on right, light-blue wash fading in on left). Large dark-blue H1 and H2 on the left, blue filled uppercase button 'JOIN OUR NETWORK'. Photo background belongs to the hero block, so the section is not colored.",
+    "variantReason": "No existing variant of base 'hero' in blocks/; Photo anchored right with light wash fading left behind large left-aligned H1/H2 and a single filled button.",
+    "sourceSelector": "body > div.root.responsivegrid > div.aem-Grid.aem-Grid--12.aem-Grid--default--12 > section.container-fluid-fullwidth.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(2) > div.w-100 > section.plainWhiteBackground > div.aem-Grid.aem-Grid--12.aem-Grid--default--12 > div.secondary-banner.responsivegrid.aem-GridColumn.aem-GridColumn--default--12"
+  },
+  "contentPattern": "Photo background with overlaid headline, subheading and CTA: a hero. Photo background belongs to the block, so no section style. The H2 subheading is a real sub-heading; keep it as H2.",
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://providers.highmark.com/wholecare",
+  "blockContent": {
+    "description": "Background image, H1 'Welcome to the Highmark Wholecare Provider Resource Center', H2 'Join our network - get credentialed to serve our members.', CTA 'Join our network' -> /wholecare/join-our-network/getting-started",
+    "structure": {
+      "source": "get_all_blocks_catalog /block-collection/hero",
+      "rows": [
+        [
+          "hero (variant)"
+        ],
+        [
+          "background image"
+        ],
+        [
+          "H1 title, H2 subheading, CTA link"
+        ]
+      ]
+    }
+  },
+  "sectionMetadata": {},
+  "usage": "Photo-background hero. Row 1: background image (subject anchored right). Row 2: H1 title, optional H2 subheading, CTA link (bold/italic for button styling). Content sits on the left half on desktop.",
+  "reuseGuidance": "Use for page-top banners with a full-bleed photo and left-aligned headline + single CTA. Rows may be merged into one cell; the first picture is always treated as the background."
+}

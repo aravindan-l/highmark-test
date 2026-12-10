@@ -1,0 +1,36 @@
+{
+  "variantName": "cards-news",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "background": "#ffffff",
+    "backgroundImage": null,
+    "stylingNotes": "White section, centered H2 'Newsfeed', 3-column grid of white shadowed cards (blue linked title, short blue underline accent, date at bottom), centered outlined 'VIEW ALL' button below.",
+    "variantReason": "No existing variant of base 'cards' in blocks/; 3-column grid of text-only shadowed cards: linked title, short accent rule, date pinned to bottom.",
+    "sourceSelector": "body > div.root.responsivegrid > div.aem-Grid.aem-Grid--12.aem-Grid--default--12 > section.container-fluid-fullwidth.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(2) > div.w-100 > section.plainWhiteBackground > div.aem-Grid.aem-Grid--12.aem-Grid--default--12 > div.newscards.aem-GridColumn.aem-GridColumn--default--12"
+  },
+  "contentPattern": "Dynamic list: each item links to a detail article and carries a date, and the list has a 'View All' link; text-only so Cards (no images) content model, one cell per card: linked title (heading) + date paragraph.",
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://providers.highmark.com/wholecare",
+  "blockContent": {
+    "description": "9 news cards, each a title linking to a newsfeed article detail page plus a date (Tue, Nov 24, 2026); loaded dynamically ('Loading news cards...')",
+    "structure": {
+      "source": "get_all_blocks_catalog /block-collection/cards",
+      "rows": [
+        [
+          "cards (variant)"
+        ],
+        [
+          "image or icon",
+          "text: title/link, optional description, optional CTA"
+        ]
+      ],
+      "repeat": "one row per card",
+      "notes": "Quick links: icon cell + linked label. Newsfeed uses the 'no images' model: single cell per row with linked title heading + date."
+    }
+  },
+  "sectionMetadata": {},
+  "usage": "Text-only news card grid. One row per card with a single cell: linked heading (article title) followed by a date paragraph. The date is pinned to the card bottom. Put the \"View all\" link as default content after the block.",
+  "reuseGuidance": "Use for newsfeed/article listings without imagery. An optional image cell before the text is tolerated."
+}

@@ -1,0 +1,55 @@
+/* stats — enGen design: white card with five figures split by hairlines */
+.stats ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--eg-line, #e0e5e3);
+  border-radius: var(--eg-radius, 8px);
+  background-color: #fff;
+  list-style: none;
+  text-align: left;
+}
+
+.stats li {
+  padding: 20px 22px 24px;
+  border-right: 1px solid var(--eg-line, #e0e5e3);
+  border-bottom: 1px solid var(--eg-line, #e0e5e3);
+}
+
+.stats .stats-value {
+  margin: 0 0 8px;
+  color: var(--eg-teal, #085b51);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+}
+
+.stats .stats-label {
+  max-width: 160px;
+  margin: 0;
+  color: var(--eg-text, #3f484b);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+@media (width >= 900px) {
+  .stats ul {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .stats li {
+    border-bottom: 0;
+  }
+
+  .stats li:last-child {
+    border-right: 0;
+  }
+
+  .stats .stats-value {
+    font-size: 40px;
+    line-height: 48px;
+  }
+}

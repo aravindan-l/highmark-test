@@ -1,0 +1,11 @@
+{
+  "type": "da",
+  "sites": {
+    "highmark-test": {
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json",
+      "previewOrg": "aravindan-l",
+      "previewSite": "highmark-test",
+      "contentHostUrl": "https://content.da.live/aravindan-l/highmark-test/"
+    }
+  }
+}

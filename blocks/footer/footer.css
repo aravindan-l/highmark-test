@@ -1,20 +1,213 @@
-footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
-}
+/*
+ * Footer — Highmark Wholecare provider footer.
+ * Values measured from computed styles on providers.highmark.com/wholecare
+ * (migration-work/footer-validation/source-footer-dom.json, footer-appearance-mapping.json).
+ * Mobile-first; the source switches to its column layout at 1200px.
+ */
 
-footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+footer {
+  font-family: var(--body-font-family);
 }
 
 footer .footer p {
   margin: 0;
 }
 
-@media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+footer .footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- main band ---------- */
+footer .footer-main {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+footer .footer-main-inner {
+  box-sizing: border-box;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 50px var(--content-padding-inline);
+}
+
+/* mobile: logo centered above the accordions */
+footer .footer-brand {
+  display: flex;
+  justify-content: center;
+  min-height: 88px;
+  margin-bottom: 30px;
+}
+
+footer .footer-brand img {
+  display: block;
+  width: 280px;
+  height: auto;
+  aspect-ratio: 280 / 68;
+}
+
+footer .footer-column-toggle {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+footer .footer .footer-column-title {
+  margin-bottom: 16px;
+  color: var(--color-white);
+  font-family: var(--heading-font-family);
+  font-size: 16px;
+  font-weight: var(--font-weight-bold);
+  line-height: 27px;
+}
+
+/* accordion chevron (source: Material keyboard_arrow_down / _up, instant swap) */
+footer .footer-column-toggle::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 24px;
+  height: 27px;
+  background-color: var(--color-white);
+  mask: url('/icons/keyboard-arrow-down.svg') center / 24px 24px no-repeat;
+}
+
+footer .footer-column-toggle[aria-expanded="true"]::after {
+  mask-image: url('/icons/keyboard-arrow-up.svg');
+}
+
+/* mobile: lists collapsed until their title is tapped (several may be open) */
+footer .footer-column .footer-links {
+  display: none;
+}
+
+footer .footer-column.is-open .footer-links {
+  display: block;
+}
+
+footer .footer-links li {
+  margin: 0 0 10px;
+  line-height: 25px;
+}
+
+footer .footer-links li:last-child {
+  margin-bottom: 35px;
+}
+
+footer .footer-links a:any-link {
+  color: var(--color-white);
+  font-size: 15px;
+  line-height: 17px;
+  text-decoration: none;
+}
+
+footer .footer-links a:hover {
+  color: var(--color-white);
+  text-decoration: underline;
+}
+
+footer .footer-links a.is-external::after {
+  content: '';
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-left: 10px;
+  vertical-align: -2px;
+  background-color: currentcolor;
+  mask: url('/icons/open-in-new.svg') center / 17px 17px no-repeat;
+}
+
+/* ---------- disclaimer band ---------- */
+footer .footer-disclaimer {
+  padding: 20px 0 4px;
+  background-color: #e2e9e9;
+}
+
+footer .footer-disclaimer-inner {
+  box-sizing: border-box;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--content-padding-inline);
+}
+
+footer .footer-disclaimer p {
+  margin: 0 0 16px;
+  color: #000;
+  font-size: 14px;
+  line-height: 25px;
+  text-align: center;
+}
+
+/* tablet: the source insets the accordion list by 96px */
+@media (width >= 600px) {
+  footer .footer-columns {
+    padding: 0 96px;
+  }
+}
+
+/* desktop: logo left, three fixed-width link columns (source Bootstrap xl) */
+@media (width >= 1200px) {
+  footer .footer-main-inner {
+    display: flex;
+    padding: 50px 83px;
+  }
+
+  footer .footer-brand {
+    display: block;
+    flex: 0 0 400px;
+    min-height: 203px;
+    margin-bottom: 0;
+  }
+
+  footer .footer-columns {
+    display: flex;
+    flex: 1 1 auto;
+    justify-content: center;
+    margin-top: 15px;
+    padding: 0;
+  }
+
+  footer .footer-column {
+    width: 240px;
+  }
+
+  footer .footer-column-toggle {
+    pointer-events: none;
+    cursor: default;
+  }
+
+  footer .footer-column-toggle::after {
+    display: none;
+  }
+
+  footer .footer .footer-column-title {
+    margin-bottom: 15px;
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  footer .footer-column .footer-links {
+    display: block;
+  }
+
+  footer .footer-links li {
+    line-height: 26px;
+  }
+
+  footer .footer-disclaimer p {
+    line-height: 26px;
+  }
+
+  footer .footer-disclaimer-inner {
+    padding: 0 83px;
   }
 }

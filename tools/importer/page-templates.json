@@ -1,0 +1,195 @@
+{
+  "templates": [
+    {
+      "name": "wholecare",
+      "urls": [
+        "https://providers.highmark.com/wholecare"
+      ],
+      "representativeUrl": "https://providers.highmark.com/wholecare",
+      "description": "Highmark Wholecare provider resource center homepage",
+      "blocks": [
+        {
+          "name": "carousel-notice",
+          "instances": [
+            ".notification-block-component",
+            "#notificationBlockContent"
+          ]
+        },
+        {
+          "name": "hero-split-photo",
+          "instances": [
+            ".secondary-banner .secondaryBannerContent",
+            ".secondary-banner"
+          ]
+        },
+        {
+          "name": "cards-icon-links",
+          "instances": [
+            "#quickLinksMenuContainer",
+            ".quick-links-menu .quickLinkMenuItems"
+          ]
+        },
+        {
+          "name": "cards-news",
+          "instances": [
+            ".cards-container #cards.newscards",
+            ".newscards .cards-container"
+          ]
+        }
+      ],
+      "urlPattern": "/*",
+      "sections": [
+        {
+          "id": "section-1",
+          "name": "Notification carousel",
+          "selector": [
+            ".notification-block",
+            "section.container-fluid-fullwidth:has(.notification-block)"
+          ],
+          "style": "light-yellow",
+          "blocks": [
+            "carousel-notice"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-2",
+          "name": "Hero banner",
+          "selector": [
+            ".secondary-banner"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-split-photo"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-3",
+          "name": "Quick links bar",
+          "selector": [
+            ".quick-links-menu"
+          ],
+          "style": "dark-blue",
+          "blocks": [
+            "cards-icon-links"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-4",
+          "name": "Newsfeed",
+          "selector": [
+            "div.newscards.aem-GridColumn",
+            ".newscards-section"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-news"
+          ],
+          "defaultContent": [
+            ".newscards-container > h2.newscardsheader",
+            ".newscards-container .view-all-container"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "engen-enroll",
+      "urls": [
+        "http://localhost:4567/engen/enroll",
+        "http://localhost:4567/engen/nav",
+        "http://localhost:4567/engen/footer"
+      ],
+      "description": "enGen enRoll product page (transcribed from the user's design screenshot) plus its enGen nav and footer fragments",
+      "blocks": [
+        {
+          "name": "breadcrumb",
+          "instances": [
+            "[data-block=\"breadcrumb\"]"
+          ]
+        },
+        {
+          "name": "hero-feature",
+          "instances": [
+            "[data-block=\"hero-feature\"]"
+          ]
+        },
+        {
+          "name": "section-nav",
+          "instances": [
+            "[data-block=\"section-nav\"]"
+          ]
+        },
+        {
+          "name": "stats",
+          "instances": [
+            "[data-block=\"stats\"]"
+          ]
+        },
+        {
+          "name": "tabs-service",
+          "instances": [
+            "[data-block=\"tabs-service\"]"
+          ]
+        },
+        {
+          "name": "cards-feature",
+          "instances": [
+            "[data-block=\"cards-feature\"]"
+          ]
+        },
+        {
+          "name": "cards-steps",
+          "instances": [
+            "[data-block=\"cards-steps\"]"
+          ]
+        },
+        {
+          "name": "accordion-faq",
+          "instances": [
+            "[data-block=\"accordion-faq\"]"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "name": "wholecare-modern",
+      "urls": [
+        "https://providers.highmark.com/wholecare"
+      ],
+      "description": "Modernized Wholecare homepage: Wholecare content in the enGen design system with Wholecare branding; saved to /wholecare-modern",
+      "blocks": [
+        {
+          "name": "hero-feature",
+          "instances": [
+            ".secondary-banner .secondaryBannerContent"
+          ]
+        },
+        {
+          "name": "cards-updates",
+          "instances": [
+            ".notification-block-component"
+          ]
+        },
+        {
+          "name": "cards-links",
+          "instances": [
+            "#quickLinksMenuContainer"
+          ]
+        },
+        {
+          "name": "cards-articles",
+          "instances": [
+            ".cards-container #cards.newscards"
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ],
+  "metadata": {
+    "projectType": "da"
+  }
+}

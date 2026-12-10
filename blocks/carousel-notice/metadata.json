@@ -1,0 +1,37 @@
+{
+  "variantName": "carousel-notice",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "background": "#fff9c4 (approx., light yellow band)",
+    "backgroundImage": null,
+    "stylingNotes": "Full-width light-yellow band with bottom shadow. Bell icon + blue linked title, short description with inline link; prev/next arrows left and right, 4 dash-style dots below.",
+    "variantReason": "No existing variant of base 'carousel' in blocks/; Text-only notification slider: small icon beside linked title and one-line description, side arrows and dash dots; no imagery, compact height.",
+    "sourceSelector": "body > div.root.responsivegrid > div.aem-Grid.aem-Grid--12.aem-Grid--default--12 > section.container-fluid-fullwidth.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(2) > div.w-100 > section.plainWhiteBackground > div.aem-Grid.aem-Grid--12.aem-Grid--default--12 > section.container-fluid-fullwidth.aem-GridColumn.aem-GridColumn--default--12"
+  },
+  "contentPattern": "Interactive rotating component (prev/next arrows, dots) with 4 slides; one row per slide. The bell is a generic decorative icon: put it in the image cell (or leave the cell empty, the block should tolerate it). Region chip 'all' is targeting metadata, not visible content - drop it.",
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://providers.highmark.com/wholecare",
+  "blockContent": {
+    "description": "4 rotating notification slides, each: bell icon, linked title (to a newsfeed/detail page), region chip 'all' (hidden metadata), description paragraph with inline link; prev/next arrows and dot indicators",
+    "structure": {
+      "source": "get_block_details /block-collection/carousel",
+      "rows": [
+        [
+          "carousel (variant)"
+        ],
+        [
+          "image (bell icon; optional here)",
+          "title (linked heading), description paragraph with inline link"
+        ]
+      ],
+      "repeat": "one row per slide (4)"
+    }
+  },
+  "sectionMetadata": {
+    "style": "light-yellow"
+  },
+  "usage": "Rotating notification/announcement band. One row per slide: optional icon cell (bell icon image or :icon: token, may be left empty) and a content cell with a linked heading and a short description paragraph that may contain inline links. Prev/next arrows and dash indicators are generated when there are 2+ slides.",
+  "reuseGuidance": "Use for compact text-only announcement sliders. For image-led slides use the base carousel."
+}

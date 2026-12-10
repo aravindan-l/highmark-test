@@ -10,6 +10,10 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  readBlockConfig,
+  toCamelCase,
+  toClassName,
+  getMetadata,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -143,6 +147,62 @@ function decorateButtons(main) {
 }
 
 /**
+ * Turns `:icon-name:` text tokens inside an element into EDS icon spans
+ * (span.icon.icon-icon-name) and loads them. EDS converts tokens server-side for
+ * Document Authoring content; this covers locally previewed content too.
+ * @param {Element} root element to scan
+ */
+export function decorateIconTokens(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) {
+    if (/:[a-z0-9][a-z0-9_-]*:/i.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode);
+  }
+  nodes.forEach((node) => {
+    const frag = document.createDocumentFragment();
+    node.nodeValue.split(/(:[a-z0-9][a-z0-9_-]*:)/i).forEach((part) => {
+      const m = part.match(/^:([a-z0-9][a-z0-9_-]*):$/i);
+      if (m) {
+        const span = document.createElement('span');
+        span.className = `icon icon-${m[1].toLowerCase()}`;
+        frag.append(span);
+      } else if (part) {
+        frag.append(document.createTextNode(part));
+      }
+    });
+    node.replaceWith(frag);
+  });
+  decorateIcons(root);
+}
+
+/**
+ * Applies section-metadata tables to their sections: `style` values become section
+ * classes, `id` becomes the section id (in-page anchors), other keys become data
+ * attributes. The table itself is removed.
+ * @param {Element} main The main element
+ */
+function decorateSectionMetadata(main) {
+  main.querySelectorAll(':scope > .section div.section-metadata').forEach((sectionMeta) => {
+    const section = sectionMeta.closest('.section');
+    const meta = readBlockConfig(sectionMeta);
+    Object.entries(meta).forEach(([key, value]) => {
+      if (key === 'style') {
+        String(value).split(',').map((style) => toClassName(style.trim()))
+          .filter(Boolean)
+          .forEach((style) => section.classList.add(style));
+      } else if (key === 'id') {
+        section.id = toClassName(value);
+      } else {
+        section.dataset[toCamelCase(key)] = value;
+      }
+    });
+    const wrapper = sectionMeta.parentElement;
+    sectionMeta.remove();
+    if (wrapper && wrapper !== section && !wrapper.children.length) wrapper.remove();
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -151,8 +211,49 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  decorateSectionMetadata(main);
   decorateBlocks(main);
   decorateButtons(main);
+}
+
+/**
+ * Scrolls to an in-page target and moves keyboard focus to it.
+ * @param {Element} target element to reveal
+ * @param {boolean} smooth animate unless the user prefers reduced motion
+ */
+function revealTarget(target, smooth = true) {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  target.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto', block: 'start' });
+  if (!target.hasAttribute('tabindex') && !target.matches('a, button, input, select, textarea, summary')) {
+    target.setAttribute('tabindex', '-1');
+  }
+  target.focus({ preventScroll: true });
+}
+
+/**
+ * Handles same-page anchor links (href="#id") in script, so they work even where the page
+ * is shown through a proxy or wrapper that breaks native fragment navigation (for example
+ * a <base> URL or a framed preview): scroll to the target, update the hash, move focus.
+ */
+function decorateInPageLinks() {
+  if (window.inPageLinksDecorated) return;
+  window.inPageLinksDecorated = true;
+  // capture phase on window: runs before any document-level click interception (e.g. a
+  // preview wrapper that routes every link), and only claims links to targets on this page
+  window.addEventListener('click', (e) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+    if (!link) return;
+    const id = decodeURIComponent(link.getAttribute('href').slice(1));
+    const target = id && document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    revealTarget(target);
+    try {
+      window.history.pushState(null, '', `${window.location.pathname}${window.location.search}#${id}`);
+    } catch { /* history may be unavailable in sandboxed frames */ }
+  }, true);
 }
 
 /**
@@ -162,6 +263,15 @@ export function decorateMain(main) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
+  decorateInPageLinks();
+  // page themes (metadata "Theme", comma-separated layers) each bring a stylesheet:
+  // /styles/themes/<theme>.css, loaded in order so later layers override earlier ones
+  const themes = getMetadata('theme').split(',').map((t) => toClassName(t.trim())).filter(Boolean);
+  // eslint-disable-next-line no-restricted-syntax
+  for (const theme of themes) {
+    // eslint-disable-next-line no-await-in-loop
+    await loadCSS(`${window.hlx.codeBasePath}/styles/themes/${theme}.css`);
+  }
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
@@ -190,8 +300,8 @@ async function loadLazy(doc) {
   await loadSections(main);
 
   const { hash } = window.location;
-  const element = hash ? doc.getElementById(hash.substring(1)) : false;
-  if (hash && element) element.scrollIntoView();
+  const element = hash ? doc.getElementById(decodeURIComponent(hash.substring(1))) : false;
+  if (hash && element) revealTarget(element, false);
 
   loadFooter(doc.querySelector('body > footer'));
 

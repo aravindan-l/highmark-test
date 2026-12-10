@@ -1,0 +1,98 @@
+/* cards-articles — modern design: bordered article cards, date label, title, arrow */
+.cards-articles ul {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-articles li {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  min-height: 160px;
+  padding: 24px 24px 56px;
+  border: 1px solid var(--eg-line, #e0e5e3);
+  border-radius: var(--eg-radius, 8px);
+  background-color: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cards-articles li:hover,
+.cards-articles li:focus-within {
+  border-color: var(--eg-teal, #085b51);
+  box-shadow: 0 6px 18px rgb(7 24 32 / 8%);
+}
+
+.cards-articles .cards-articles-date {
+  order: -1;
+  margin: 0 0 12px;
+  color: var(--eg-muted, #5b6669);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cards-articles h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 25px;
+}
+
+.cards-articles h3 a:any-link {
+  color: var(--eg-heading, #071820);
+  text-decoration: none;
+}
+
+.cards-articles h3 a:hover {
+  color: var(--eg-teal, #085b51);
+}
+
+/* the title link covers the whole card */
+.cards-articles h3 a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.cards-articles li::after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  bottom: 22px;
+  width: 18px;
+  height: 18px;
+  background-color: var(--eg-teal, #085b51);
+  mask: url('/icons/arrow-forward.svg') center / 18px 18px no-repeat;
+  transition: transform 0.2s;
+}
+
+.cards-articles li:hover::after {
+  transform: translateX(4px);
+}
+
+.cards-articles h3 a:focus-visible {
+  outline: none;
+}
+
+.cards-articles li:has(h3 a:focus-visible) {
+  outline: 2px solid var(--eg-teal, #085b51);
+  outline-offset: 2px;
+}
+
+@media (width >= 600px) {
+  .cards-articles ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-articles ul {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+}

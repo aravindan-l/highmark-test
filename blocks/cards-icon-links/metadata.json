@@ -1,0 +1,38 @@
+{
+  "variantName": "cards-icon-links",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "background": "#0f3e6e (approx., 'togetherBlueBackground' dark blue)",
+    "backgroundImage": null,
+    "stylingNotes": "Full-width dark-blue bar; 6 items in a single horizontally scrolling row, each a white outlined Material icon above an uppercase white label; whole item is a link.",
+    "variantReason": "No existing variant of base 'cards' in blocks/; Single horizontal row of icon-above-uppercase-label links on a solid band; no body text, scrolls horizontally on overflow.",
+    "sourceSelector": "body > div.root.responsivegrid > div.aem-Grid.aem-Grid--12.aem-Grid--default--12 > section.container-fluid-fullwidth.aem-GridColumn.aem-GridColumn--default--12:nth-of-type(2) > div.w-100 > section.plainWhiteBackground > div.aem-Grid.aem-Grid--12.aem-Grid--default--12 > div.quick-links-menu.responsivegrid.aem-GridColumn.aem-GridColumn--default--12"
+  },
+  "contentPattern": "Repeating look-alike items (icon + linked label) that flow in a row and scroll/wrap; not a fixed set of different content, so Cards rather than Columns. Icons are Material icon font glyphs (article, find_in_page, credit_card, thumb_up): author as :icon-name: tokens or icon images in the image cell; the label is the link.",
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://providers.highmark.com/wholecare",
+  "blockContent": {
+    "description": "6 icon+label quick links: Medicare Provider Manual (PDF), Medicaid Provider Manual (PDF), Medicare Policy Search, Medicaid Policy Search, Payment Policies, E-Subscribe",
+    "structure": {
+      "source": "get_all_blocks_catalog /block-collection/cards",
+      "rows": [
+        [
+          "cards (variant)"
+        ],
+        [
+          "image or icon",
+          "text: title/link, optional description, optional CTA"
+        ]
+      ],
+      "repeat": "one row per card",
+      "notes": "Quick links: icon cell + linked label. Newsfeed uses the 'no images' model: single cell per row with linked title heading + date."
+    }
+  },
+  "sectionMetadata": {
+    "style": "dark-blue"
+  },
+  "usage": "Horizontal quick-links bar. One row per item: icon cell (icon image or :icon-name: token) and label cell containing the link. The whole item becomes one link; labels render uppercase; the row scrolls horizontally on overflow.",
+  "reuseGuidance": "Use for icon + short-label shortcut rows. Use cards for items with body text or images."
+}

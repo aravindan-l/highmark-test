@@ -1,0 +1,109 @@
+/* source: #quickLinksMenuContainer .quickLinksMenu (full-bleed bar inside the dark-blue band) */
+.cards-icon-links {
+  margin-inline: calc(-1 * var(--content-padding-inline));
+
+  /* the full-bleed bottom shadow lives on main .section.dark-blue (styles.css) */
+}
+
+/* source: .quickLinkMenuItems — centred row that scrolls horizontally once it overflows */
+.cards-icon-links .cards-icon-links-list {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  overflow: auto hidden;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.cards-icon-links .cards-icon-links-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* source: .quickLinkMenuItem */
+.cards-icon-links .cards-icon-links-item {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.cards-icon-links .cards-icon-links-item a:any-link,
+.cards-icon-links .cards-icon-links-item:not(:has(a)) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 24px;
+  color: var(--color-white);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cards-icon-links .cards-icon-links-item a:hover {
+  text-decoration: none;
+}
+
+.cards-icon-links .cards-icon-links-item a:focus-visible {
+  outline-offset: -2px;
+}
+
+.cards-icon-links .cards-icon-links-item:hover {
+  background-color: var(--color-white);
+}
+
+.cards-icon-links .cards-icon-links-item:hover a:any-link,
+.cards-icon-links .cards-icon-links-item:hover:not(:has(a)) {
+  color: var(--color-navy);
+}
+
+/* source: .quickLinkMaterialIcon — 24px Material Icons Outlined glyph, white / navy on hover */
+.cards-icon-links .cards-icon-links-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  line-height: 0;
+}
+
+.cards-icon-links .cards-icon-links-icon .icon,
+.cards-icon-links .cards-icon-links-icon img,
+.cards-icon-links .cards-icon-links-icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* SVG icons are painted through a mask so they follow the item text colour */
+.cards-icon-links .cards-icon-links-icon:has(.icon img) {
+  background-color: currentcolor;
+  mask: var(--icon-mask) center / 24px 24px no-repeat;
+}
+
+.cards-icon-links .cards-icon-links-icon:has(.icon img) img {
+  opacity: 0;
+}
+
+/* source: .quickLinkMenuItemName */
+.cards-icon-links .cards-icon-links-label {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 25px;
+  text-transform: uppercase;
+}
+
+@media (width >= 992px) {
+  .cards-icon-links .cards-icon-links-label {
+    font-size: 16px;
+    line-height: 26px;
+  }
+}

@@ -1,0 +1,354 @@
+/*
+ * Wholecare modern — theme layer loaded after engen.css (metadata "Theme: engen, wholecare-modern").
+ * Keeps the enGen design system (layout, Manrope typography, components) and recolours it with
+ * the Wholecare palette; restyles the Wholecare header and footer in the same design language.
+ */
+/* stylelint-disable no-descending-specificity -- header/footer overrides grouped by region */
+
+body.engen.wholecare-modern {
+  /* the enGen roles, mapped to Wholecare colours */
+  --eg-ink: #003963; /* Wholecare navy: hero, dark band, dark buttons */
+  --eg-ink-2: #0a4a7a; /* tiles on navy */
+  --eg-ink-line: #2d6a96;
+  --eg-heading: #001446; /* Wholecare ink */
+  --eg-text: #3b4a5a;
+  --eg-muted: #5c6b7a;
+  --eg-teal: #0078c1; /* Wholecare blue: eyebrows, links, accents */
+  --eg-teal-2: #005f9a;
+  --eg-mint: #9fd6f5; /* light sky accent on navy */
+  --eg-mint-soft: #e8f3fb;
+  --eg-mint-badge: #d9ebf6;
+  --eg-surface: #f3f6f9;
+  --eg-line: #dde4ea;
+  --eg-on-dark: #c9dbe9;
+
+  /* space reserved for the (taller) Wholecare header before it loads: measured heights */
+  --nav-height: 327px;
+}
+
+@media (width >= 600px) {
+  body.engen.wholecare-modern {
+    --nav-height: 239px;
+  }
+}
+
+@media (width >= 992px) {
+  body.engen.wholecare-modern {
+    --nav-height: 177px;
+  }
+}
+
+/* long Wholecare headline: smaller than the enGen display size */
+body.wholecare-modern .hero-feature h1 {
+  max-width: 760px;
+  font-size: 36px;
+  line-height: 42px;
+  letter-spacing: -0.03em;
+}
+
+@media (width >= 900px) {
+  /* keep the hero copy in the left half, clear of the photo, at every desktop width:
+     half the viewport, minus the content gutter, minus a 40px breathing space */
+  body.wholecare-modern .hero-feature .hero-feature-content > * {
+    max-width: calc(50vw - max(var(--content-padding-inline), (100vw - var(--content-max-width)) / 2 + var(--content-padding-inline)) - 40px);
+  }
+
+  body.wholecare-modern .hero-feature h1 {
+    font-size: 48px;
+    line-height: 54px;
+  }
+}
+
+@media (width >= 1200px) {
+  body.wholecare-modern .hero-feature h1 {
+    font-size: 56px;
+    line-height: 62px;
+  }
+}
+
+/* eyebrows: darker Wholecare blue on light backgrounds (WCAG AA for 12px text) */
+body.wholecare-modern main .section:not(.dark) .default-content-wrapper p:has(em:only-child) {
+  color: var(--eg-teal-2);
+}
+
+/* closing call-to-action band */
+body.wholecare-modern main .section.band {
+  background-color: var(--eg-mint-soft);
+}
+
+/* "View all news" sits left, under the grid */
+body.wholecare-modern main .default-content-wrapper p:has(a.button:only-child) {
+  padding-top: 32px;
+  text-align: left;
+}
+
+/* ---------- header: utility strip / logo + menu + search / announcement ---------- */
+body.wholecare-modern header {
+  font-family: var(--body-font-family);
+}
+
+body.wholecare-modern header .nav-announcement-text {
+  font-family: var(--body-font-family);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+@media (width >= 992px) {
+  /* full-bleed light utility strip behind the first row */
+  body.wholecare-modern header .nav-wrapper {
+    background: linear-gradient(var(--eg-surface) 0 36px, #fff 36px);
+    border-bottom: 1px solid var(--eg-line);
+  }
+
+  body.wholecare-modern header nav {
+    position: relative;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'tools tools util'
+      'brand sections search'
+      'ann ann ann';
+    align-items: center;
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    padding: 0 var(--content-padding-inline);
+  }
+
+  /* row 1 */
+  body.wholecare-modern header .nav-utility {
+    align-items: center;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+  }
+
+  body.wholecare-modern header .nav-utility ul {
+    gap: 0;
+  }
+
+  body.wholecare-modern header .nav-utility li {
+    width: auto;
+    padding: 0 0 0 14px;
+    margin-left: 14px;
+    border-left: 1px solid var(--eg-line);
+    line-height: 20px;
+  }
+
+  body.wholecare-modern header .nav-utility li:first-child {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  body.wholecare-modern header .nav-utility a:any-link {
+    color: var(--eg-text);
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  body.wholecare-modern header .nav-utility a:hover {
+    color: var(--eg-teal);
+    font-weight: inherit;
+    text-decoration: underline;
+  }
+
+  body.wholecare-modern header .nav-tools {
+    height: 36px;
+    padding: 0;
+  }
+
+  body.wholecare-modern header .nav-tools ul {
+    gap: 24px;
+  }
+
+  body.wholecare-modern header .nav-tools li,
+  body.wholecare-modern header .nav-tools li:not(:last-child) {
+    padding-left: 22px;
+    line-height: 20px;
+  }
+
+  body.wholecare-modern header .nav-tools a:any-link {
+    padding: 0;
+    color: var(--eg-text);
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  body.wholecare-modern header .nav-tools a:hover {
+    color: var(--eg-teal);
+    font-weight: inherit;
+    text-decoration: underline;
+  }
+
+  body.wholecare-modern header .nav-tools img {
+    top: 3px;
+    left: -22px;
+    width: 14px;
+    height: 14px;
+  }
+
+  /* row 2 */
+  body.wholecare-modern header .nav-brand {
+    height: auto;
+    padding: 0;
+  }
+
+  body.wholecare-modern header .nav-brand img {
+    width: 176px;
+  }
+
+  body.wholecare-modern header .nav-sections {
+    position: static;
+    height: 76px;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  body.wholecare-modern header .nav-sections-list {
+    justify-content: center;
+    height: 76px;
+  }
+
+  body.wholecare-modern header .nav-sections-list > li {
+    margin: 0 2px;
+  }
+
+  body.wholecare-modern header .nav-trigger:any-link {
+    height: 76px;
+    padding: 0 14px;
+    color: var(--eg-heading);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  body.wholecare-modern header .nav-drop .nav-trigger::after {
+    content: '';
+    width: 16px;
+    height: 16px;
+    margin-left: 4px;
+    background-color: currentcolor;
+    mask: url('/icons/expand-more.svg') center / 16px 16px no-repeat;
+  }
+
+  body.wholecare-modern header .nav-trigger span::after {
+    height: 2px;
+  }
+
+  body.wholecare-modern header .nav-drop.is-open > .nav-trigger,
+  body.wholecare-modern header .nav-sections-list > li:hover > .nav-trigger {
+    color: var(--eg-teal);
+    font-weight: 500;
+  }
+
+  body.wholecare-modern header .nav-drop.is-open > .nav-trigger span::after,
+  body.wholecare-modern header .nav-sections-list > li:hover > .nav-trigger span::after {
+    background-color: var(--eg-teal);
+  }
+
+  /* menu panels drop under the whole header row, inside the content column */
+  body.wholecare-modern header .nav-panel,
+  body.wholecare-modern header .is-open > .nav-panel {
+    top: 112px;
+    right: 0;
+    left: 0;
+    width: auto;
+    border: 1px solid var(--eg-line);
+    border-radius: 0 0 var(--eg-radius) var(--eg-radius);
+    box-shadow: 0 16px 32px rgb(0 20 70 / 12%);
+  }
+
+  body.wholecare-modern header .nav-panel-column:first-child {
+    padding-left: 40px;
+  }
+
+  body.wholecare-modern header .nav-panel-heading:any-link {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 28px;
+  }
+
+  body.wholecare-modern header .nav-panel-links a:any-link {
+    font-size: 14px;
+  }
+
+  /* compact inline search */
+  body.wholecare-modern header .nav-search {
+    height: auto;
+    padding: 0;
+    background: transparent;
+  }
+
+  body.wholecare-modern header .nav-search-form {
+    width: 300px;
+    height: 42px;
+  }
+
+  body.wholecare-modern header .nav-search input {
+    height: 42px;
+    border-color: var(--eg-line);
+    border-radius: 6px 0 0 6px;
+    font-size: 14px;
+  }
+
+  body.wholecare-modern header .nav-search input::placeholder {
+    color: var(--eg-muted);
+  }
+
+  body.wholecare-modern header nav .nav-search-button {
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  body.wholecare-modern header .nav-search-icon {
+    margin: 0;
+  }
+
+  body.wholecare-modern header .nav-search-button-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* row 3: slim announcement, full bleed */
+  body.wholecare-modern header .nav-announcement {
+    grid-area: ann;
+    margin: 0 calc(-1 * var(--content-padding-inline));
+    padding: 0;
+    border: 0;
+    box-shadow: 0 0 0 100vmax var(--eg-ink);
+    clip-path: inset(0 -100vmax);
+  }
+
+  body.wholecare-modern header .nav-announcement-inner {
+    align-items: center;
+    padding: 10px var(--content-padding-inline);
+  }
+
+  body.wholecare-modern header .nav-announcement-icon {
+    top: 1px;
+  }
+}
+
+/* ---------- footer: Wholecare footer in the new typography ---------- */
+body.wholecare-modern footer .footer-column-title {
+  font-family: var(--heading-font-family);
+}
+
+body.wholecare-modern footer .footer-links a:any-link {
+  font-size: 14px;
+}
+
+body.wholecare-modern footer .footer-disclaimer {
+  background-color: var(--eg-surface);
+}
+
+body.wholecare-modern footer .footer-disclaimer p {
+  color: var(--eg-text);
+  font-size: 13px;
+  line-height: 22px;
+}

@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://providers.highmark.com/wholecare",
+  "path": "wholecare-modern",
+  "timestamp": "2026-12-10T11:20:47.263Z",
+  "title": "",
+  "template": "wholecare",
+  "blocks": [
+    "hero-feature",
+    "cards-updates",
+    "cards-links",
+    "cards-articles"
+  ],
+  "importScript": "78b564f0670f"
+}

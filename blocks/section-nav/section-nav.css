@@ -1,0 +1,61 @@
+/* section-nav — enGen design: sticky white tab bar, teal underline on the current section */
+.section:has(.section-nav) {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background-color: #fff;
+  border-bottom: 1px solid var(--eg-line, #e0e5e3);
+}
+
+.section-nav nav {
+  box-sizing: border-box;
+  max-width: var(--content-max-width, 1278px);
+  margin: 0 auto;
+  padding: 0 var(--content-padding-inline, 24px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.section-nav ul {
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.section-nav a:any-link {
+  display: block;
+  position: relative;
+  padding: 18px 0 16px;
+  color: var(--eg-text, #3f484b);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.section-nav a:hover {
+  color: var(--eg-teal, #085b51);
+}
+
+.section-nav a[aria-current="true"] {
+  color: var(--eg-teal, #085b51);
+  font-weight: 600;
+}
+
+.section-nav a[aria-current="true"]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--eg-teal, #085b51);
+}
+
+/* anchored sections clear the sticky bar */
+main .section[id] {
+  scroll-margin-top: 56px;
+}

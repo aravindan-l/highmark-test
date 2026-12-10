@@ -1,0 +1,149 @@
+/*
+ * hero-split-photo
+ * Source: providers.highmark.com/wholecare .secondary-banner .secondaryBannerContent
+ * < 1025px: photo stacked above the text (35px padding).
+ * >= 1025px: full-bleed photo at its natural ratio, text column (580px) overlaid on the
+ * left, 150px from the edge, vertically centered.
+ */
+
+/* full-bleed: the hero section has no padding and no max-width */
+main .section:has(> .hero-split-photo-wrapper) {
+  padding: 0;
+}
+
+main .section > .hero-split-photo-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+.hero-split-photo {
+  display: grid;
+  grid-template: auto auto / 100%;
+  color: var(--text-color);
+}
+
+.hero-split-photo .hero-split-photo-media {
+  line-height: 0;
+}
+
+.hero-split-photo .hero-split-photo-media picture {
+  display: block;
+}
+
+/*
+ * The block serves the source's art-directed crops (mobile 375x200, tablet 768x288,
+ * desktop 1366x500). The ratios keep those proportions; if only the desktop photo is
+ * authored, cover + right focus crops it toward the subjects.
+ */
+.hero-split-photo .hero-split-photo-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 375 / 200;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.hero-split-photo .hero-split-photo-media picture:has(source) img {
+  object-position: center;
+}
+
+.hero-split-photo .hero-split-photo-content {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 35px;
+}
+
+.hero-split-photo h1 {
+  margin: 0 0 8px;
+  padding-bottom: 12px;
+  color: var(--color-navy);
+  font-family: var(--heading-font-family);
+  font-size: 32px;
+  font-weight: var(--font-weight-bold);
+  line-height: 38px;
+}
+
+.hero-split-photo h2 {
+  margin: 0 0 8px;
+  padding-bottom: 22px;
+  color: var(--color-navy);
+  font-family: var(--heading-font-family);
+  font-size: 26px;
+  font-weight: var(--font-weight-bold);
+  line-height: 32px;
+}
+
+.hero-split-photo p {
+  margin: 0 0 16px;
+}
+
+.hero-split-photo p.button-wrapper {
+  display: flex;
+  justify-content: flex-start;
+  margin: 0;
+}
+
+/* source .solidButton is 199x52 (16px 24px padding, no border); the global button keeps a
+   1px border, so take that 1px out of the padding to land on the same box */
+main .hero-split-photo a.button.primary:any-link {
+  padding: 15px 23px;
+}
+
+/* tablet: source swaps to a 768x288 image */
+@media (width >= 426px) {
+  .hero-split-photo .hero-split-photo-media img {
+    aspect-ratio: 768 / 288;
+  }
+
+  .hero-split-photo h1 {
+    font-size: 36px;
+    line-height: 42px;
+  }
+
+  .hero-split-photo h2 {
+    font-size: 28px;
+    line-height: 34px;
+  }
+}
+
+/* desktop: photo at natural ratio, text overlaid on its light-blue wash */
+@media (width >= 1025px) {
+  .hero-split-photo {
+    grid-template: auto / 100%;
+  }
+
+  .hero-split-photo .hero-split-photo-media,
+  .hero-split-photo .hero-split-photo-content {
+    grid-area: 1 / 1;
+  }
+
+  .hero-split-photo .hero-split-photo-media img {
+    aspect-ratio: auto;
+    object-fit: fill;
+  }
+
+  .hero-split-photo .hero-split-photo-content {
+    position: relative;
+    align-self: center;
+    padding: 0 150px;
+  }
+
+  .hero-split-photo h1,
+  .hero-split-photo h2 {
+    width: 580px;
+    max-width: 100%;
+  }
+}
+
+@media (width >= 1200px) {
+  .hero-split-photo h1 {
+    font-size: var(--heading-font-size-xxl);
+    line-height: var(--heading-line-height-xxl);
+  }
+
+  .hero-split-photo h2 {
+    font-size: var(--heading-font-size-xl);
+    line-height: var(--heading-line-height-xl);
+  }
+}

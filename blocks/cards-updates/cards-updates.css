@@ -1,0 +1,72 @@
+/* cards-updates — modern design: notice cards in a 2-column grid, bell badge, linked title */
+.cards-updates ul {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-updates li {
+  padding: 24px 24px 28px;
+  border: 1px solid var(--eg-line, #e0e5e3);
+  border-radius: var(--eg-radius, 8px);
+  background-color: #fff;
+}
+
+.cards-updates .cards-updates-badge {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: var(--eg-mint-badge, #d5f0e8);
+}
+
+.cards-updates .cards-updates-badge::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--eg-teal, #085b51);
+  mask: url('/icons/notifications.svg') center / 20px 20px no-repeat;
+}
+
+.cards-updates h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.cards-updates h3 a:any-link {
+  color: var(--eg-heading, #071820);
+  text-decoration: none;
+}
+
+.cards-updates h3 a:hover {
+  color: var(--eg-teal, #085b51);
+  text-decoration: underline;
+}
+
+.cards-updates p {
+  margin: 0;
+  color: var(--eg-text, #3f484b);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.cards-updates p a:any-link {
+  color: var(--eg-teal, #085b51);
+  text-decoration: underline;
+}
+
+@media (width >= 900px) {
+  .cards-updates ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .cards-updates li {
+    padding: 28px 32px 32px;
+  }
+}

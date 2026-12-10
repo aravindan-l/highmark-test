@@ -1,0 +1,50 @@
+/* breadcrumb — enGen design: 48px bar under the header, 12px text, chevron separators */
+.breadcrumb {
+  box-sizing: border-box;
+  max-width: var(--content-max-width, 1278px);
+  margin: 0 auto;
+  padding: 0 var(--content-padding-inline, 24px);
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--eg-muted, #5b6669);
+}
+
+.breadcrumb li:not(:last-child)::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background-color: var(--eg-muted, #5b6669);
+  mask: url('/icons/chevron-right.svg') center / 14px 14px no-repeat;
+}
+
+.breadcrumb a:any-link {
+  color: var(--eg-muted, #5b6669);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--eg-teal, #085b51);
+  text-decoration: underline;
+}
+
+.breadcrumb [aria-current="page"] {
+  color: var(--eg-heading, #071820);
+  font-weight: 600;
+}

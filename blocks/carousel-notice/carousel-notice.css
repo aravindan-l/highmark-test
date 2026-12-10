@@ -1,0 +1,220 @@
+/* carousel-notice: source .notification-block-component (#notificationBlockContent).
+ * The yellow band, shadow and spacing below it come from main .section.light-yellow. */
+
+/* the source band content spans the full viewport width with its own inline padding */
+main .section .carousel-notice-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.carousel-notice {
+  --carousel-notice-pad-inline: 30px;
+  --carousel-notice-prev-space: 34px; /* prev arrow 24px + 10px margin */
+  --carousel-notice-next-space: 58px; /* 30px margin + next arrow 24px + 4px margin */
+
+  position: relative;
+  box-sizing: border-box;
+  padding: 16px var(--carousel-notice-pad-inline);
+  color: var(--color-ink);
+}
+
+.carousel-notice.single-slide {
+  --carousel-notice-prev-space: 0;
+  --carousel-notice-next-space: 0;
+}
+
+/* slides */
+.carousel-notice .carousel-notice-slides-container,
+.carousel-notice nav {
+  margin: 0 var(--carousel-notice-next-space) 0 var(--carousel-notice-prev-space);
+}
+
+.carousel-notice .carousel-notice-slides,
+.carousel-notice .carousel-notice-slide-indicators {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.carousel-notice .carousel-notice-slide {
+  display: none;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.carousel-notice .carousel-notice-slide.active {
+  display: flex;
+}
+
+/* decorative bell (source default icon) when the author left the icon cell empty */
+.carousel-notice .carousel-notice-slide:not(:has(.carousel-notice-slide-icon))::before {
+  content: '';
+  flex: 0 0 32px;
+  height: 32px;
+  margin-top: 2px;
+  background: url('bell.png') center / 24px 24px no-repeat;
+}
+
+.carousel-notice .carousel-notice-slide-icon {
+  flex: 0 0 32px;
+  box-sizing: border-box;
+  height: 32px;
+  margin-top: 2px;
+  padding: 4px;
+  line-height: 0;
+}
+
+.carousel-notice .carousel-notice-slide-icon picture,
+.carousel-notice .carousel-notice-slide-icon img,
+.carousel-notice .carousel-notice-slide-icon svg,
+.carousel-notice .carousel-notice-slide-icon .icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.carousel-notice .carousel-notice-slide-content {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* title: source a.h2.notification-title */
+.carousel-notice .carousel-notice-slide-title {
+  margin: 0 0 16px;
+  font-family: var(--heading-font-family);
+  font-size: 17px;
+  font-weight: var(--font-weight-bold);
+  line-height: 26px;
+  letter-spacing: -0.8px;
+  color: var(--color-blue);
+}
+
+.carousel-notice .carousel-notice-slide-title a:any-link {
+  color: var(--color-blue);
+  text-decoration: none;
+}
+
+/* description: source .notification-desc p */
+.carousel-notice .carousel-notice-slide-content p {
+  margin: 0 0 10px;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  line-height: 26px; /* source line box: inline p (25px) inside a 26px .notification-desc */
+  color: var(--color-ink);
+}
+
+.carousel-notice .carousel-notice-slide-content p a:any-link {
+  font-size: 15px;
+  color: var(--color-blue);
+  text-decoration: none;
+}
+
+/* indicators: source .notification-dots */
+.carousel-notice .carousel-notice-slide-indicators {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 4px 0 0 42px; /* aligned with the text: 32px icon + 10px gap */
+  line-height: 0;
+}
+
+.carousel-notice .carousel-notice-slide-indicator button {
+  display: block;
+  width: 18px;
+  height: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--color-black-20);
+  cursor: pointer;
+}
+
+.carousel-notice .carousel-notice-slide-indicator button:disabled,
+.carousel-notice .carousel-notice-slide-indicator button:hover,
+.carousel-notice .carousel-notice-slide-indicator button:focus-visible {
+  background-color: var(--color-blue);
+}
+
+.carousel-notice .carousel-notice-slide-indicator button:disabled {
+  cursor: default;
+}
+
+/* prev / next arrows: source .nav-prev / .nav-next */
+.carousel-notice .carousel-notice-navigation-buttons {
+  position: absolute;
+  inset: 0 calc(var(--carousel-notice-pad-inline) + 4px) 0 var(--carousel-notice-pad-inline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.carousel-notice .carousel-notice-navigation-buttons :is(.slide-prev, .slide-next) {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 6px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-blue);
+  cursor: pointer;
+}
+
+.carousel-notice .carousel-notice-navigation-buttons :is(.slide-prev, .slide-next) svg {
+  display: block;
+  flex: 0 0 auto;
+  width: 10px;
+  height: 17px;
+}
+
+.carousel-notice .carousel-notice-navigation-buttons .slide-prev svg {
+  transform: rotate(180deg);
+}
+
+.carousel-notice .carousel-notice-navigation-buttons :is(.slide-prev, .slide-next):disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+
+@media (width >= 768px) {
+  .carousel-notice {
+    --carousel-notice-pad-inline: 64px;
+    --carousel-notice-prev-space: 40px; /* 30px arrow + 10px margin */
+    --carousel-notice-next-space: 60px; /* 30px margin + 30px arrow */
+
+    padding-block: 20px;
+  }
+
+  .carousel-notice .carousel-notice-navigation-buttons {
+    inset-inline-end: var(--carousel-notice-pad-inline);
+  }
+
+  .carousel-notice .carousel-notice-navigation-buttons :is(.slide-prev, .slide-next) {
+    width: 30px;
+    height: 30px;
+    padding: 10px;
+  }
+
+  .carousel-notice .carousel-notice-slide-title {
+    font-size: 20px;
+    line-height: 30px;
+  }
+}
+
+@media (width >= 992px) {
+  .carousel-notice {
+    --carousel-notice-pad-inline: 83px;
+  }
+
+  .carousel-notice .carousel-notice-slide-content p a:any-link {
+    font-size: 16px;
+  }
+}

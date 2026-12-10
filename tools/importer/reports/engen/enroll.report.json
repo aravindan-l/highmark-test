@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "http://localhost:4567/engen/enroll",
+  "path": "engen/enroll",
+  "timestamp": "2026-12-10T10:41:19.877Z",
+  "title": "",
+  "template": "engen-enroll",
+  "blocks": [
+    "breadcrumb",
+    "hero-feature",
+    "section-nav",
+    "stats",
+    "tabs-service",
+    "cards-feature",
+    "cards-steps",
+    "accordion-faq"
+  ],
+  "importScript": "dd77fd5d5a98"
+}

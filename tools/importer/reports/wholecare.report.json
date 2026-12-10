@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://providers.highmark.com/wholecare",
+  "path": "wholecare",
+  "timestamp": "2026-12-07T13:09:53.331Z",
+  "title": "",
+  "template": "wholecare",
+  "blocks": [
+    "carousel-notice",
+    "hero-split-photo",
+    "cards-icon-links",
+    "cards-news"
+  ],
+  "importScript": "cfadac5b0be1"
+}

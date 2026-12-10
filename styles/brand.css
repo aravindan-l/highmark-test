@@ -1,0 +1,137 @@
+/*
+ * Highmark Wholecare brand tokens.
+ * Values measured from computed styles on https://providers.highmark.com/wholecare
+ * (desktop 1440, tablet 768, mobile 375). Raw extraction: migration-work/brand.json,
+ * migration-work/source-globals.json, migration-work/source-responsive.json.
+ */
+
+:root {
+  /* palette */
+  --color-navy: #003963; /* headings, quick-links band, outline button */
+  --color-blue: #0078c1; /* links, primary button, accents */
+  --color-blue-dark: #0056b3; /* link hover (bootstrap-derived) */
+  --color-ink: #001446; /* body text */
+  --color-slate: #495055; /* dates / meta text */
+  --color-yellow-light: #fffac4; /* notification band */
+  --color-white: #fff;
+  --color-black-16: rgb(0 0 0 / 16%); /* shadows */
+  --color-black-20: rgb(0 0 0 / 20%); /* inactive indicators */
+
+  /* semantic colors (consumed by boilerplate styles) */
+  --background-color: var(--color-white);
+  --light-color: var(--color-yellow-light);
+  --dark-color: var(--color-navy);
+  --text-color: var(--color-ink);
+  --heading-color: var(--color-navy);
+  --meta-color: var(--color-slate);
+  --link-color: var(--color-blue);
+  --link-hover-color: var(--color-blue-dark);
+
+  /* fonts */
+  --body-font-family: roboto, roboto-fallback, sans-serif;
+  --heading-font-family: sofia-pro, sofia-pro-fallback, sans-serif;
+  --button-font-family: var(--body-font-family);
+
+  /* font weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* body sizes (mobile / tablet first) */
+  --body-font-size-m: 15px;
+  --body-font-size-s: 14px;
+  --body-font-size-xs: 13px;
+  --body-line-height: 25px;
+  --body-line-height-s: 25px;
+
+  /* heading sizes (mobile first) */
+  --heading-font-size-xxl: 32px;
+  --heading-line-height-xxl: 38px;
+  --heading-font-size-xl: 34px;
+  --heading-line-height-xl: 40px;
+  --heading-font-size-l: 20px;
+  --heading-line-height-l: 26px;
+  --heading-font-size-m: 20px;
+  --heading-line-height-m: 26px;
+  --heading-font-size-s: 18px;
+  --heading-line-height-s: 24px;
+  --heading-font-size-xs: 16px;
+  --heading-line-height-xs: 22px;
+
+  /* buttons */
+  --button-font-size: 16px;
+  --button-radius: 5px;
+  --button-primary-padding: 16px 24px;
+  --button-primary-line-height: 20px;
+  --button-secondary-padding: 10px 20px;
+  --button-secondary-line-height: 26px;
+  --button-transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+
+  /* shadows */
+  --shadow-band: 0 4px 3px 0 var(--color-black-16);
+  --shadow-card: 0 3px 3px 0 var(--color-black-16);
+  --shadow-bar: 3px 3px 6px 0 rgb(0 0 0 / 15%);
+
+  /* layout and spacing */
+  --content-max-width: 1366px;
+  --content-padding-inline: 30px;
+  --section-padding-block: 60px;
+  --section-gap: 0;
+  --spacing-xxs: 4px;
+  --spacing-xs: 8px;
+  --spacing-s: 16px;
+  --spacing-m: 24px;
+  --spacing-l: 40px;
+  --spacing-xl: 60px;
+
+  /*
+   * nav height: space reserved for the header before it loads (avoids layout shift).
+   * Measured loaded heights; they step with the announcement's line count.
+   */
+  --nav-height: 381px;
+}
+
+@media (width >= 390px) {
+  :root { --nav-height: 355px; }
+}
+
+@media (width >= 600px) {
+  :root { --nav-height: 303px; }
+}
+
+@media (width >= 700px) {
+  :root { --nav-height: 277px; }
+}
+
+@media (width >= 900px) {
+  :root { --nav-height: 251px; }
+}
+
+/* desktop header (source switches header layout at 992px) */
+@media (width >= 992px) {
+  :root { --nav-height: 378px; }
+}
+
+@media (width >= 1200px) {
+  :root { --nav-height: 352px; }
+}
+
+/* tablet */
+@media (width >= 426px) {
+  :root {
+    --heading-font-size-xxl: 36px;
+    --heading-line-height-xxl: 42px;
+    --content-padding-inline: 64px;
+  }
+}
+
+/* desktop */
+@media (width >= 1025px) {
+  :root {
+    --body-font-size-m: 16px;
+    --body-line-height: 26px;
+    --heading-font-size-xxl: 56px;
+    --heading-line-height-xxl: 62px;
+    --content-padding-inline: 64px;
+  }
+}

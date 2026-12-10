@@ -1,0 +1,62 @@
+/* accordion-faq — enGen design: white card of questions with a teal +/- toggle */
+.accordion-faq {
+  overflow: hidden;
+  border: 1px solid var(--eg-line, #e0e5e3);
+  border-radius: var(--eg-radius, 8px);
+  background-color: #fff;
+}
+
+.accordion-faq .accordion-faq-item + .accordion-faq-item {
+  border-top: 1px solid var(--eg-line, #e0e5e3);
+}
+
+.accordion-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  color: var(--eg-heading, #071820);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.accordion-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-faq summary::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  background-color: var(--eg-teal, #085b51);
+  mask: url('/icons/add.svg') center / 18px 18px no-repeat;
+}
+
+.accordion-faq details[open] summary::after {
+  mask-image: url('/icons/remove.svg');
+}
+
+.accordion-faq summary:hover {
+  color: var(--eg-teal, #085b51);
+}
+
+.accordion-faq summary:focus-visible {
+  outline: 2px solid var(--eg-teal, #085b51);
+  outline-offset: -2px;
+}
+
+.accordion-faq .accordion-faq-body {
+  padding: 0 20px 18px;
+  color: var(--eg-text, #3f484b);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.accordion-faq .accordion-faq-body p {
+  margin: 0 0 8px;
+}

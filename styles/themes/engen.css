@@ -1,0 +1,525 @@
+/*
+ * enGen theme — loaded only on pages with metadata "Theme: engen" (scripts.js).
+ * Tokens estimated from the enGen enRoll design screenshot (1280px frame): colours sampled
+ * from the image, sizes measured from it. Scoped to body.engen so it never leaks.
+ */
+/* stylelint-disable no-descending-specificity -- section-scoped overrides of unrelated elements (eyebrows, CTA, footer) are grouped by section for readability */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+
+body.engen {
+  /* palette */
+  --eg-ink: #0c202c; /* hero, capabilities band, dark buttons */
+  --eg-ink-2: #14303c; /* cards on dark */
+  --eg-ink-line: #2b4752; /* card borders on dark */
+  --eg-heading: #071820;
+  --eg-text: #3f484b;
+  --eg-muted: #5b6669;
+  --eg-teal: #085b51; /* eyebrows, links, stats */
+  --eg-teal-2: #0e7a6a;
+  --eg-mint: #8eecc6; /* accent on dark */
+  --eg-mint-soft: #e0f5ef; /* active tab, CTA band */
+  --eg-mint-badge: #d5f0e8;
+  --eg-surface: #f3f7f6; /* light sections, panels */
+  --eg-line: #e0e5e3;
+  --eg-on-dark: #c9d6d9;
+  --eg-radius: 8px;
+  --eg-radius-s: 4px;
+
+  /* map the site's semantic tokens */
+  --background-color: #fff;
+  --text-color: var(--eg-text);
+  --heading-color: var(--eg-heading);
+  --link-color: var(--eg-teal);
+  --link-hover-color: var(--eg-teal-2);
+  --body-font-family: manrope, manrope-fallback, sans-serif;
+  --heading-font-family: manrope, manrope-fallback, sans-serif;
+  --button-font-family: manrope, manrope-fallback, sans-serif;
+  --body-font-size-m: 16px;
+  --body-line-height: 26px;
+  --heading-font-size-xxl: 44px;
+  --heading-line-height-xxl: 50px;
+  --heading-font-size-xl: 32px;
+  --heading-line-height-xl: 40px;
+  --heading-font-size-l: 18px;
+  --heading-line-height-l: 26px;
+  --content-max-width: 1278px;
+  --content-padding-inline: 24px;
+  --section-padding-block: 56px;
+  --nav-height: 64px;
+}
+
+@media (width >= 900px) {
+  body.engen {
+    --heading-font-size-xxl: 90px;
+    --heading-line-height-xxl: 96px;
+    --heading-font-size-xl: 48px;
+    --heading-line-height-xl: 56px;
+    --content-padding-inline: 64px;
+    --section-padding-block: 84px;
+    --nav-height: 124px; /* header row + breadcrumb row reserved before load */
+  }
+}
+
+@font-face {
+  font-family: manrope-fallback;
+  size-adjust: 104%;
+  src: local('Arial');
+}
+
+body.engen main {
+  padding-bottom: 0;
+}
+
+body.engen h1,
+body.engen h2,
+body.engen h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+body.engen main .default-content-wrapper h2 {
+  max-width: 920px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+body.engen main .default-content-wrapper p {
+  max-width: 700px;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+/* eyebrow: a paragraph holding only italic text, e.g. *The challenge* */
+body.engen main .default-content-wrapper p:has(em:only-child) {
+  margin-bottom: 12px;
+  color: var(--eg-teal);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+body.engen main .default-content-wrapper p em:only-child {
+  font-style: normal;
+}
+
+/* ---------- buttons ---------- */
+body.engen a.button:any-link,
+body.engen button.button {
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--eg-radius-s);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-transform: none;
+}
+
+body.engen a.button::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  background-color: currentcolor;
+  mask: url('/icons/north-east.svg') center / 14px 14px no-repeat;
+}
+
+/* in-page links get a forward arrow instead of the external-style arrow */
+body.engen a.button[href^="#"]::after {
+  mask-image: url('/icons/arrow-forward.svg');
+}
+
+body.engen a.button.primary,
+body.engen button.button.primary {
+  border-color: var(--eg-ink);
+  background-color: var(--eg-ink);
+  color: #fff;
+}
+
+body.engen a.button.primary:hover,
+body.engen a.button.primary:focus-visible {
+  border-color: var(--eg-teal);
+  background-color: var(--eg-teal);
+  color: #fff;
+}
+
+body.engen a.button.secondary {
+  border-color: var(--eg-teal);
+  background-color: transparent;
+  color: var(--eg-teal);
+}
+
+body.engen a.button.secondary:hover,
+body.engen a.button.secondary:focus-visible {
+  background-color: var(--eg-mint-soft);
+  color: var(--eg-teal);
+}
+
+/* ---------- sections ---------- */
+body.engen main > .section {
+  padding: var(--section-padding-block) 0;
+}
+
+body.engen main .section.light {
+  background-color: var(--eg-surface);
+}
+
+body.engen main .section.dark {
+  background-color: var(--eg-ink);
+  color: var(--eg-on-dark);
+}
+
+body.engen main .section.dark h2,
+body.engen main .section.dark h3 {
+  color: #fff;
+}
+
+body.engen main .section.dark .default-content-wrapper p {
+  color: var(--eg-on-dark);
+}
+
+body.engen main .section.dark .default-content-wrapper p:has(em:only-child) {
+  color: var(--eg-mint);
+}
+
+body.engen main .section.mint {
+  background-color: var(--eg-mint-soft);
+}
+
+body.engen main .section.centered .default-content-wrapper {
+  text-align: center;
+}
+
+@media (width >= 900px) {
+  body.engen main > .section.centered {
+    padding: 68px 0;
+  }
+}
+
+body.engen main .section.centered .default-content-wrapper h2,
+body.engen main .section.centered .default-content-wrapper p {
+  margin-inline: auto;
+  text-align: center;
+}
+
+body.engen main .section.centered .default-content-wrapper h2 {
+  max-width: 640px;
+}
+
+/* breadcrumb / hero / in-page nav sections are full-bleed and unpadded */
+body.engen main > .section:has(.breadcrumb, .hero-feature, .section-nav) {
+  padding: 0;
+}
+
+/* their block wrappers span the full width (the blocks handle their own gutters) */
+body.engen main > .section:has(.breadcrumb, .hero-feature, .section-nav) > div {
+  max-width: none;
+  padding: 0;
+}
+
+/* blocks sit 32px below the section intro */
+body.engen main .section .default-content-wrapper + div:not(.default-content-wrapper) {
+  margin-top: 32px;
+}
+
+/* FAQ: intro left, accordion right (the section is the grid; its wrappers are the columns) */
+@media (width >= 900px) {
+  body.engen main .section.split {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+    align-items: start;
+    padding-inline: max(var(--content-padding-inline), calc((100% - var(--content-max-width)) / 2 + var(--content-padding-inline)));
+  }
+
+  body.engen main .section.split > div {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  body.engen main .section.split .default-content-wrapper + div {
+    margin-top: 0;
+  }
+}
+
+/* FAQ heading is a touch larger in the design */
+body.engen main .section.split .default-content-wrapper h2 {
+  max-width: 420px;
+}
+
+/* CTA band: heading + text left, button right (WYSIWYG-safe grid, see wysiwyg-safe-css.md) */
+body.engen main .section.cta {
+  padding: 59px 0;
+}
+
+body.engen main .section.cta .default-content-wrapper h2 {
+  max-width: 680px;
+  margin-bottom: 12px;
+  font-size: 28px;
+  line-height: 36px;
+}
+
+body.engen main .section.cta .default-content-wrapper p {
+  margin-bottom: 0;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+body.engen main .section.cta .default-content-wrapper p.button-wrapper {
+  margin-top: 24px;
+  padding: 0;
+  text-align: left;
+}
+
+@media (width >= 900px) {
+  body.engen main .section.cta .default-content-wrapper {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 48px;
+    align-items: center;
+  }
+
+  body.engen main .section.cta .default-content-wrapper > :not(.button-wrapper, .prosemirror-editor),
+  body.engen main .section.cta .default-content-wrapper > .prosemirror-editor:not(:has(.button-wrapper)) {
+    grid-column: 1;
+  }
+
+  body.engen main .section.cta .default-content-wrapper > p.button-wrapper,
+  body.engen main .section.cta .default-content-wrapper > .prosemirror-editor:has(.button-wrapper) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+  }
+
+  body.engen main .section.cta .default-content-wrapper h2 {
+    font-size: 34px;
+    line-height: 42px;
+  }
+}
+
+/* ---------- enGen header: logo | nav | CTA in one 76px row ----------
+ * (pages that keep the Wholecare header/footer add the wholecare-modern theme layer) */
+body.engen:not(.wholecare-modern) header .nav-main-row {
+  height: 64px;
+  padding: 14px var(--content-padding-inline);
+  box-shadow: none;
+  border-bottom: 1px solid var(--eg-line);
+}
+
+/* fixed logo slot: the header row keeps its height even if the image fails to load */
+body.engen:not(.wholecare-modern) header .nav-brand img {
+  width: 122px;
+  height: 45px;
+  aspect-ratio: auto;
+  object-fit: contain;
+  overflow: hidden;
+}
+
+body.engen:not(.wholecare-modern) header .nav-trigger:any-link {
+  color: var(--eg-heading);
+  font-size: 18px;
+}
+
+body.engen:not(.wholecare-modern) header .nav-hamburger-icon,
+body.engen:not(.wholecare-modern) header .nav-drop-toggle::before,
+body.engen:not(.wholecare-modern) header .nav-column-toggle::before,
+body.engen:not(.wholecare-modern) header .nav-back-icon {
+  background-color: var(--eg-heading);
+}
+
+body.engen:not(.wholecare-modern) header .nav-cta {
+  padding: 24px calc(var(--content-padding-inline) + 20px);
+}
+
+body.engen:not(.wholecare-modern) header .nav-cta a.button:any-link {
+  border-color: var(--eg-teal);
+  background-color: transparent;
+  color: var(--eg-teal);
+}
+
+body.engen:not(.wholecare-modern) header .nav-cta a.button:hover {
+  background-color: var(--eg-mint-soft);
+}
+
+@media (width >= 992px) {
+  /* the hairline spans the window; the row itself aligns with the page content column */
+  body.engen:not(.wholecare-modern) header .nav-wrapper {
+    border-bottom: 1px solid var(--eg-line);
+  }
+
+  body.engen:not(.wholecare-modern) header nav {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'brand sections cta';
+    align-items: center;
+    max-width: var(--content-max-width);
+    height: 75px;
+    margin: 0 auto;
+  }
+
+  body.engen:not(.wholecare-modern) header .nav-brand {
+    height: auto;
+    padding: 0 0 0 var(--content-padding-inline);
+  }
+
+  body.engen:not(.wholecare-modern) header .nav-sections {
+    height: 75px;
+    padding: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  body.engen:not(.wholecare-modern) header .nav-sections-list {
+    justify-content: center;
+    height: 75px;
+  }
+
+  body.engen:not(.wholecare-modern) header .nav-sections-list > li {
+    margin: 0 4px;
+  }
+
+  body.engen:not(.wholecare-modern) header .nav-trigger:any-link {
+    height: 75px;
+    padding: 0 14px;
+    color: var(--eg-heading);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  body.engen:not(.wholecare-modern) header .nav-drop .nav-trigger:any-link {
+    color: var(--eg-teal);
+    font-weight: 600;
+  }
+
+  /* dropdown chevron after triggers that open a panel */
+  body.engen:not(.wholecare-modern) header .nav-drop .nav-trigger::after {
+    content: '';
+    width: 16px;
+    height: 16px;
+    margin-left: 4px;
+    background-color: currentcolor;
+    mask: url('/icons/expand-more.svg') center / 16px 16px no-repeat;
+  }
+
+  body.engen:not(.wholecare-modern) header .nav-trigger span::after {
+    height: 2px;
+  }
+
+  body.engen:not(.wholecare-modern) header .nav-drop.is-open > .nav-trigger span::after,
+  body.engen:not(.wholecare-modern) header .nav-sections-list > li:hover > .nav-trigger span::after {
+    background-color: var(--eg-teal);
+  }
+
+  body.engen:not(.wholecare-modern) header .nav-drop.is-open > .nav-trigger,
+  body.engen:not(.wholecare-modern) header .nav-sections-list > li:hover > .nav-trigger {
+    color: var(--eg-teal);
+  }
+
+  body.engen:not(.wholecare-modern) header .nav-panel {
+    border-top: 1px solid var(--eg-line);
+  }
+
+  body.engen:not(.wholecare-modern) header .nav-panel-column:first-child {
+    padding-left: var(--content-padding-inline);
+  }
+
+  body.engen:not(.wholecare-modern) header .nav-panel-heading:any-link,
+  body.engen:not(.wholecare-modern) header .nav-panel-links a:any-link {
+    color: var(--eg-heading);
+    font-family: var(--body-font-family);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  body.engen:not(.wholecare-modern) header .nav-panel-heading:hover {
+    color: var(--eg-teal);
+  }
+
+  body.engen:not(.wholecare-modern) header .nav-cta {
+    grid-area: cta;
+    padding: 0 var(--content-padding-inline) 0 0;
+  }
+
+  body.engen:not(.wholecare-modern) header .nav-cta a.button:any-link {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+}
+
+/* ---------- enGen footer: copyright left, links right ---------- */
+body.engen:not(.wholecare-modern) footer .footer {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 12px;
+  box-sizing: border-box;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 28px var(--content-padding-inline);
+  border-top: 1px solid var(--eg-line);
+}
+
+body.engen:not(.wholecare-modern) footer .footer-main,
+body.engen:not(.wholecare-modern) footer .footer-disclaimer {
+  padding: 0;
+  background: transparent;
+  color: var(--eg-muted);
+}
+
+body.engen:not(.wholecare-modern) footer .footer-main-inner,
+body.engen:not(.wholecare-modern) footer .footer-disclaimer-inner {
+  max-width: none;
+  padding: 0;
+}
+
+body.engen:not(.wholecare-modern) footer .footer-disclaimer p {
+  margin: 0;
+  color: var(--eg-muted);
+  font-size: 13px;
+  line-height: 20px;
+  text-align: left;
+}
+
+body.engen:not(.wholecare-modern) footer .footer-columns {
+  margin: 0;
+  padding: 0;
+}
+
+body.engen:not(.wholecare-modern) footer .footer-column .footer-links {
+  display: flex;
+  gap: 24px;
+}
+
+body.engen:not(.wholecare-modern) footer .footer-links li,
+body.engen:not(.wholecare-modern) footer .footer-links li:last-child {
+  margin: 0;
+}
+
+body.engen:not(.wholecare-modern) footer .footer-links a:any-link {
+  color: var(--eg-teal);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+body.engen:not(.wholecare-modern) footer .footer-links a:hover {
+  color: var(--eg-teal);
+}
+
+@media (width >= 900px) {
+  body.engen:not(.wholecare-modern) footer .footer {
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  body.engen:not(.wholecare-modern) footer .footer-main-inner {
+    display: block;
+  }
+
+  body.engen:not(.wholecare-modern) footer .footer-columns {
+    display: block;
+  }
+}

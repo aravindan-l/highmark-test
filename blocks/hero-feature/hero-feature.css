@@ -1,0 +1,175 @@
+/* hero-feature — enGen design: ink band, headline left, photo right fading into the band */
+.hero-feature {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--eg-ink, #0c202c);
+  color: #fff;
+}
+
+.hero-feature h1 em {
+  font-style: normal;
+}
+
+.hero-feature .hero-feature-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 70% center;
+}
+
+/* art-directed crops are served at their own proportions on small screens */
+.hero-feature.has-crops .hero-feature-media img {
+  aspect-ratio: auto;
+  object-position: center;
+}
+
+.hero-feature .hero-feature-content {
+  box-sizing: border-box;
+  max-width: var(--content-max-width, 1278px);
+  margin: 0 auto;
+  padding: 40px var(--content-padding-inline, 24px) 48px;
+}
+
+.hero-feature .hero-feature-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 4px 12px;
+  border: 1px solid rgb(142 236 198 / 40%);
+  border-radius: 999px;
+  color: var(--eg-mint, #8eecc6);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero-feature .hero-feature-eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--eg-mint, #8eecc6);
+}
+
+.hero-feature .hero-feature-eyebrow em {
+  font-style: normal;
+}
+
+.hero-feature h1 {
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: var(--heading-font-size-xxl, 44px);
+  font-weight: 600;
+  line-height: var(--heading-line-height-xxl, 50px);
+  letter-spacing: -0.04em;
+}
+
+.hero-feature h1 .hero-feature-accent,
+.hero-feature h1 em:only-of-type {
+  color: var(--eg-mint, #8eecc6);
+}
+
+.hero-feature h1 sup {
+  font-size: 0.28em;
+  vertical-align: 2.4em;
+  letter-spacing: 0;
+}
+
+.hero-feature p {
+  max-width: 480px;
+  margin: 0 0 32px;
+  color: #d6e1e4;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.hero-feature .hero-feature-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+}
+
+.hero-feature a.button.primary:any-link {
+  border-color: var(--eg-mint, #8eecc6);
+  background-color: var(--eg-mint, #8eecc6);
+  color: var(--eg-ink, #0c202c);
+}
+
+.hero-feature a.button.primary:hover,
+.hero-feature a.button.primary:focus-visible {
+  border-color: #b5f4da;
+  background-color: #b5f4da;
+  color: var(--eg-ink, #0c202c);
+}
+
+.hero-feature a.button.secondary:any-link {
+  border-color: rgb(255 255 255 / 55%);
+  background-color: transparent;
+  color: #fff;
+}
+
+.hero-feature a.button.secondary:hover,
+.hero-feature a.button.secondary:focus-visible {
+  border-color: #fff;
+  background-color: rgb(255 255 255 / 8%);
+  color: #fff;
+}
+
+.hero-feature a.button:focus-visible {
+  outline: 2px solid var(--eg-mint, #8eecc6);
+  outline-offset: 2px;
+}
+
+@media (width >= 900px) {
+  .hero-feature {
+    display: flex;
+    align-items: center;
+    min-height: 484px;
+  }
+
+  .hero-feature .hero-feature-media {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 50%;
+  }
+
+  .hero-feature .hero-feature-media img,
+  .hero-feature.has-crops .hero-feature-media img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: left center;
+  }
+
+  /* a wide desktop photo keeps its subjects (on the right) in frame */
+  .hero-feature.has-crops .hero-feature-media img {
+    object-position: right center;
+  }
+
+  /* fade the photo into the band on its left edge */
+  .hero-feature .hero-feature-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--eg-ink, #0c202c) 0%, rgb(12 32 44 / 0%) 12%);
+  }
+
+  .hero-feature .hero-feature-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 72px var(--content-padding-inline, 64px);
+  }
+
+  .hero-feature p {
+    max-width: 440px;
+    font-size: 20px;
+    line-height: 30px;
+  }
+}

@@ -1,0 +1,49 @@
+/* cards-steps — enGen design: three bordered step cards with a numbered mint badge */
+.cards-steps ol {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-steps li {
+  padding: 24px 24px 28px;
+  border: 1px solid var(--eg-line, #e0e5e3);
+  border-radius: var(--eg-radius, 8px);
+  background-color: #fff;
+}
+
+.cards-steps .cards-steps-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background-color: var(--eg-mint-badge, #d5f0e8);
+  color: var(--eg-teal, #085b51);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cards-steps h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.cards-steps p {
+  margin: 0;
+  color: var(--eg-text, #3f484b);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+@media (width >= 900px) {
+  .cards-steps ol {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
