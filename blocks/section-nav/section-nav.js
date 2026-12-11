@@ -1,3 +1,31 @@
+import { toClassName } from '../../scripts/aem.js';
+
+/**
+ * Finds the section a tab points to. Uses the link's #id when it has one; otherwise (a link
+ * whose #id was lost on the way to publishing, e.g. rewritten to "/") falls back to the
+ * section whose id matches the tab label, then to the section headed by the tab label.
+ * @param {HTMLAnchorElement} a tab link
+ * @returns {string} target id, or '' when nothing on the page matches
+ */
+function targetId(a) {
+  let url;
+  try { url = new URL(a.getAttribute('href') || '', window.location.href); } catch { return ''; }
+  const samePage = url.pathname === window.location.pathname;
+  if (samePage && url.hash.length > 1) return decodeURIComponent(url.hash.slice(1));
+  // only repair links that go nowhere useful: the site root or this same page
+  if (url.origin !== window.location.origin || !(samePage || url.pathname === '/')) return '';
+
+  const label = a.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
+  if (!label) return '';
+  const slug = toClassName(label);
+  const sections = [...document.querySelectorAll('main .section[id]')];
+  const section = sections.find((s) => s.id === slug)
+    || sections.find((s) => [...s.querySelectorAll('h2')]
+      .some((h) => h.textContent.replace(/\s+/g, ' ').trim().toLowerCase() === label));
+  if (section) return section.id;
+  return document.getElementById(slug) ? slug : '';
+}
+
 /**
  * Section nav: one in-page link per row (#section-id). Renders a sticky tab bar and marks
  * the link of the section currently in view (aria-current="true").
@@ -8,6 +36,8 @@ export default function decorate(block) {
   nav.setAttribute('aria-label', 'On this page');
   const ul = document.createElement('ul');
   [...block.querySelectorAll('a[href]')].forEach((a) => {
+    const id = targetId(a);
+    if (id) a.setAttribute('href', `#${id}`);
     const li = document.createElement('li');
     li.append(a);
     ul.append(li);
