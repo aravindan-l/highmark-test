@@ -53,6 +53,16 @@ function resolveImages(root, baseUrl) {
 }
 
 /**
+ * Published nav markup wraps a list item's text in a paragraph when the item also holds a
+ * nested list (`<li><p><a>…</a></p><ul>…</ul></li>`). Unwrap those paragraphs so every
+ * list item reads the same whether the nav comes from the workspace or from Edge Delivery.
+ * @param {Element} root fragment root
+ */
+function unwrapListParagraphs(root) {
+  root.querySelectorAll('li > p').forEach((p) => p.replaceWith(...p.childNodes));
+}
+
+/**
  * Classifies a fragment section by its content.
  * @param {Element} section top-level section div
  * @returns {string} role name
@@ -372,6 +382,7 @@ export default async function decorate(block) {
   const source = document.createElement('div');
   source.innerHTML = fragment.html;
   resolveImages(source, fragment.url);
+  unwrapListParagraphs(source);
 
   const roles = {};
   [...source.querySelectorAll(':scope > div')].forEach((section) => {
