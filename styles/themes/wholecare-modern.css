@@ -103,7 +103,8 @@ body.wholecare-modern header .nav-announcement-text {
 
   body.wholecare-modern header nav {
     position: relative;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 20px;
     grid-template-areas:
       'tools tools util'
       'brand sections search'
@@ -194,7 +195,7 @@ body.wholecare-modern header .nav-announcement-text {
   }
 
   body.wholecare-modern header .nav-brand img {
-    width: 176px;
+    width: 160px;
   }
 
   body.wholecare-modern header .nav-sections {
@@ -216,7 +217,7 @@ body.wholecare-modern header .nav-announcement-text {
 
   body.wholecare-modern header .nav-trigger:any-link {
     height: 76px;
-    padding: 0 14px;
+    padding: 0 10px;
     color: var(--eg-heading);
     font-size: 15px;
     font-weight: 500;
@@ -226,7 +227,7 @@ body.wholecare-modern header .nav-announcement-text {
     content: '';
     width: 16px;
     height: 16px;
-    margin-left: 4px;
+    margin-left: 2px;
     background-color: currentcolor;
     mask: url('/icons/expand-more.svg') center / 16px 16px no-repeat;
   }
@@ -280,7 +281,7 @@ body.wholecare-modern header .nav-announcement-text {
   }
 
   body.wholecare-modern header .nav-search-form {
-    width: 300px;
+    width: 240px;
     height: 42px;
   }
 
@@ -331,6 +332,53 @@ body.wholecare-modern header .nav-announcement-text {
 
   body.wholecare-modern header .nav-announcement-icon {
     top: 1px;
+  }
+}
+
+/* narrower desktops (and zoomed-in windows): logo, menu and search no longer fit on one row,
+   so the menu takes its own row under the logo and search */
+@media (width >= 992px) and (width < 1280px) {
+  body.engen.wholecare-modern {
+    --nav-height: 221px;
+  }
+
+  body.wholecare-modern header nav {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'tools util'
+      'brand search'
+      'sections sections'
+      'ann ann';
+  }
+
+  body.wholecare-modern header .nav-brand {
+    padding: 14px 0;
+  }
+
+  body.wholecare-modern header .nav-search {
+    justify-self: end;
+  }
+
+  body.wholecare-modern header .nav-sections {
+    position: relative;
+    height: 52px;
+    border-top: 1px solid var(--eg-line);
+  }
+
+  body.wholecare-modern header .nav-sections-list {
+    justify-content: flex-start;
+    height: 52px;
+    margin-left: -10px;
+  }
+
+  body.wholecare-modern header .nav-trigger:any-link {
+    height: 52px;
+  }
+
+  /* menu panels hang from the menu row */
+  body.wholecare-modern header .nav-panel,
+  body.wholecare-modern header .is-open > .nav-panel {
+    top: 100%;
   }
 }
 
